@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import Lawyer from "../assets/images/lawyer-illustration.png";
-import LegalStories from "../assets/images/legal-stories.png";
+import LegalStories from "../assets/images/legal-approach.png";
 import LegalQuizzes from "../assets/images/legal-quiz.png";
 import LegalApproach from "../assets/images/legal-approach.png";
 
