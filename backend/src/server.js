@@ -1,6 +1,8 @@
 const express = require('express');
 const pool = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
+const userRoutes = require('./routes/userRoutes');
+const storyProgressRoutes = require('./routes/storyProgressRoutes');
 const cors = require('cors');
 
 const app = express();
@@ -12,6 +14,8 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/story-progress', storyProgressRoutes);
 app.get('/', (req, res) => {
     res.json({
         message: 'JUSTIFY Backend is running!'

@@ -10,6 +10,10 @@ import LegalStories from "./pages/LegalStories.jsx"
 import AllCases from "./pages/AllCases.jsx"
 import LegalStoriesScene from "./pages/LegalStoriesScene.jsx"
 import Beranda from "./pages/Beranda.jsx";
+import Kebijakan from "./pages/Kebijakan.jsx";
+import PengaturanAkun from "./pages/Pengaturan.jsx";
+import EditProfil from "./pages/EditProfil.jsx";
+import UbahPassword from "./pages/UbahPassword.jsx";
 
 function App() {
   return (
@@ -24,10 +28,13 @@ function App() {
         <Route path="/legal-stories/all" element={<PublicLayout><AllCases /></PublicLayout>} />
         <Route path="/legal-stories/:theme" element={<LegalStoriesScene />} />
 
-
         <Route path="/beranda" element={<BerandaLayout><Beranda /></BerandaLayout>} />
         <Route path="/beranda/legal-stories" element={<BerandaLayout><LegalStories /></BerandaLayout>} />
         <Route path="/beranda/legal-stories/all" element={<BerandaLayout><AllCases /></BerandaLayout>} />
+        <Route path="/kebijakan" element={<BerandaLayout><Kebijakan /></BerandaLayout>} />
+        <Route path="/pengaturan" element={<BerandaLayout><PengaturanAkun /></BerandaLayout>} />
+        <Route path="/pengaturan/profil" element={<BerandaLayout><EditProfil /></BerandaLayout>} />
+        <Route path="/pengaturan/password" element={<BerandaLayout><UbahPassword /></BerandaLayout>} />
       </Routes>
 
   );

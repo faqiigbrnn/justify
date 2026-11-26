@@ -10,6 +10,7 @@ function StoryScene({
   onSelectChoice,
   onRestart,
   onExit,
+  onComplete
 }) {
   return (
     <main className="fixed inset-0 overflow-hidden bg-gray-100">
@@ -52,7 +53,7 @@ function StoryScene({
           <StoryResultCard
             resultCard={scene.resultCard}
             onRestart={onRestart}
-            onExit={onExit}
+            onExit={onComplete}
           />
         )}
 
@@ -105,7 +106,7 @@ function StoryScene({
 
             <button
               type="button"
-              onClick={onExit}
+              onClick={onComplete}
               className="rounded-xl bg-[#2071a3] hover:bg-[#185a82] px-7 py-2.5 text-sm font-semibold text-white shadow-md transition cursor-pointer"
             >
               {scene.actionButtons.exitLabel || "Pilih Story Lainnya"}
@@ -113,24 +114,37 @@ function StoryScene({
           </div>
         )}
 
-        {/* Navigasi Back & Next */}
-        <div className="absolute inset-x-0 top-0 z-50 flex items-center justify-between p-5 pointer-events-none">
-          <button
-            onClick={onBack}
-            className="pointer-events-auto rounded-lg bg-white px-8 py-2 text-md font-semibold text-gray-800 shadow-md hover:bg-[#BBD9E8] border-2 border-[#2580AE] cursor-pointer"
-          >
-            ← Back
-          </button>
+ {/* Navigasi Back, Exit & Next */}
+<div className="absolute inset-x-0 top-0 z-50 flex items-center justify-between p-5 pointer-events-none">
 
-          {!scene.fyi && !scene.resultCard && !scene.choices && !scene.actionButtons && !scene.hideNextButton && (
-            <button
-              onClick={onNext}
-              className="pointer-events-auto rounded-lg bg-white px-8 py-2 text-md font-semibold text-gray-800 shadow-md hover:bg-[#BBD9E8] border-2 border-[#2580AE] cursor-pointer"
-            >
-              {scene.buttonLabel || (scene.isEnding ? "Selesai ✓" : "Next →")}
-            </button>
-          )}
-        </div>
+  {/* Tombol Back dan Keluar */}
+  <div className="flex items-center gap-2 pointer-events-auto">
+    <button
+      onClick={onBack}
+      className="rounded-lg bg-white px-8 py-2 text-md font-semibold text-gray-800 shadow-md hover:bg-[#BBD9E8] border-2 border-[#2580AE] cursor-pointer"
+    >
+      ← Back
+    </button>
+
+    <button
+      onClick={onExit}
+      title="Keluar dari cerita"
+      className="rounded-lg bg-white w-10 h-10 flex items-center justify-center text-lg font-bold text-red-500 shadow-md hover:bg-red-50 border border-red-300 cursor-pointer"
+    >
+      ✕
+    </button>
+  </div>
+
+  {/* Tombol Next */}
+  {!scene.fyi && !scene.resultCard && !scene.choices && !scene.actionButtons && !scene.hideNextButton && (
+    <button
+      onClick={onNext}
+      className="pointer-events-auto rounded-lg bg-white px-8 py-2 text-md font-semibold text-gray-800 shadow-md hover:bg-[#BBD9E8] border-2 border-[#2580AE] cursor-pointer"
+    >
+      {scene.buttonLabel || (scene.isEnding ? "Selesai ✓" : "Next →")}
+    </button>
+  )}
+</div>
 
         {/* Panel FYI di Kanan */}
         <StoryFYI fyi={scene.fyi} onNext={onNext} />
