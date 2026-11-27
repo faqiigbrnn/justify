@@ -1,24 +1,29 @@
 const express = require('express');
 const pool = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
+const userRoutes = require('./routes/userRoutes');
+const storyProgressRoutes = require('./routes/storyProgressRoutes');
 const legalStoriesRoutes = require('./routes/legalStoriesRoutes');
 const cors = require('cors');
 
 const app = express();
 const PORT = 5000;
 
-
 app.use(cors({
     origin: 'http://localhost:5173'
 }));
 app.use(express.json());
 app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/story-progress', storyProgressRoutes);
 app.use('/api/legal-stories', legalStoriesRoutes);
+
 app.get('/', (req, res) => {
     res.json({
         message: 'JUSTIFY Backend is running!'
     });
 });
+
 app.get('/test-db', async (req, res) => {
     try {
         const result = await pool.query('SELECT NOW()');
@@ -35,9 +40,6 @@ app.get('/test-db', async (req, res) => {
         });
     }
 });
-
-
-
 
 // Start server
 app.listen(PORT, () => {

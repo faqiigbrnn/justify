@@ -17,7 +17,7 @@ export default function Sidebar() {
   const mainMenus = [
     { name: "Beranda", icon: House, path: "/beranda" },
     { name: "Pusat Edukasi", icon: BookOpen, path: "/pusat-edukasi" },
-    { name: "Legal Stories", icon: ScrollText, path: "/legal-stories" },
+    { name: "Legal Stories", icon: ScrollText, path: "/beranda/legal-stories" },
   ];
 
   const bottomMenus = [

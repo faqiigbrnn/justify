@@ -1,4 +1,4 @@
-function StoryResultCard({ resultCard, onRestart, onExit }) {
+function StoryResultCard({ resultCard, onRestart, onExit, onComplete }) {
   if (!resultCard) return null;
 
   return (
