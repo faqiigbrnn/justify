@@ -10,12 +10,17 @@ import LegalStories from "./pages/LegalStories.jsx"
 import AllCases from "./pages/AllCases.jsx"
 import LegalStoriesScene from "./pages/LegalStoriesScene.jsx"
 import Beranda from "./pages/Beranda.jsx";
+import PusatEdukasi from "./pages/PusatEdukasi.jsx";
+import SubMateriEdukasi from "./pages/SubMateriEdukasi.jsx";
+import Navbar from "./components/layout/Navbar.jsx";
 
 function App() {
   return (
       <Routes>
 
         <Route path="/" element={<><PublicLayout><LandingPage /></PublicLayout><Footer/></>} />
+        <Route path="/pusat-edukasi" element={<><PublicLayout><PusatEdukasi /></PublicLayout><Footer /></>} />
+        <Route path="/pusat-edukasi/:slug" element={<><Navbar /><SubMateriEdukasi /></>} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
@@ -26,6 +31,7 @@ function App() {
 
 
         <Route path="/beranda" element={<BerandaLayout><Beranda /></BerandaLayout>} />
+        <Route path="/beranda/pusat-edukasi" element={<BerandaLayout><PusatEdukasi /></BerandaLayout>} />
         <Route path="/beranda/legal-stories" element={<BerandaLayout><LegalStories /></BerandaLayout>} />
         <Route path="/beranda/legal-stories/all" element={<BerandaLayout><AllCases /></BerandaLayout>} />
       </Routes>

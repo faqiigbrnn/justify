@@ -14,7 +14,7 @@ export default function LegalStories() {
     },
     {
       id: 2,
-      slug: "sewa-rumah",
+      slug: "sewa-menyewa",
       category: "Kasus Sewa Menyewa",
       title: "Permasalahan dalam Perjanjian Sewa Menyewa",
       image: SewaMenyewa,

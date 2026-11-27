@@ -46,7 +46,7 @@ const casesData = [
   },
   {
     id: 6,
-    slug: "sewa-rumah",
+    slug: "sewa-menyewa",
     category: "Kasus Sewa Menyewa",
     title: "Sengketa Sewa Rumah",
     description: "Atap bocor dan barang penyewa rusak, siapa yang bertanggung jawab?",

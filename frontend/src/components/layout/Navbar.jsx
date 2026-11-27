@@ -5,8 +5,8 @@ function Navbar() {
   const menuItems = [
     { label: "Home", to: "/" },
     { label: "Pusat Edukasi", to: "/pusat-edukasi" },
+    { label: "Quiz", to: "/quiz" },
     { label: "Legal Stories", to: "/legal-stories" },
-
   ];
   const [scrolled, setScrolled] = useState(false);
 

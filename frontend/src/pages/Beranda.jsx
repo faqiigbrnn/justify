@@ -1,30 +1,87 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
-  CircleUserRound,
-  CircleHelp,
-  Zap,
   Smile,
-BookOpen,
+  BookOpen,
 } from "lucide-react";
-
 
 import EducationImage from "../assets/images/pusat-edukasilogo.png";
 import StoriesImage from "../assets/images/legal-storieslogo.png";
+import { getUserProgress } from "../api/legal-stories";
+import legalStories from "../data/legal-stories";
 
 export default function Beranda() {
-    const completedStories = 3;
-const totalStories = 6;
-// Data progres Legal Stories sementara
-const activeStory = {
-  title: "Kasus Sewa-Menyewa",
-  theme: "sewa-menyewa",
-  completedScenes: 3,
-  totalScenes: 6,
-};
+  const [userName, setUserName] = useState("User");
+  const [activeStory, setActiveStory] = useState({
+    title: "Permasalahan dalam Perjanjian Sewa Menyewa",
+    theme: "sewa-menyewa",
+    completedScenes: 1,
+    totalScenes: 6,
+    isCompleted: false,
+  });
 
-const storyProgress = Math.round(
-  (activeStory.completedScenes / activeStory.totalScenes) * 100
-);
+  useEffect(() => {
+    try {
+      const storedUser = localStorage.getItem("user");
+      if (storedUser) {
+        const parsedUser = JSON.parse(storedUser);
+        if (parsedUser?.full_name) {
+          setUserName(parsedUser.full_name);
+        }
+      }
+    } catch (error) {
+      console.error("Gagal membaca data user:", error);
+    }
+
+    const token = localStorage.getItem("token");
+    if (!token) return;
+
+    const loadUserProgress = async () => {
+      try {
+        const data = await getUserProgress();
+        const progressList = data?.progress || [];
+        if (progressList.length === 0) return;
+
+        // Prioritaskan cerita yang terakhir dimainkan, atau cerita pertama yang belum selesai
+        const playedStories = progressList.filter((item) => item.last_played_at);
+        let chosenStory = null;
+
+        if (playedStories.length > 0) {
+          playedStories.sort(
+            (a, b) => new Date(b.last_played_at) - new Date(a.last_played_at)
+          );
+          chosenStory = playedStories[0];
+        } else {
+          chosenStory =
+            progressList.find((item) => !item.is_completed) || progressList[0];
+        }
+
+        if (chosenStory) {
+          const localStory = legalStories.find((s) => s.id === chosenStory.theme);
+          const totalScenes = localStory?.scenes?.length || 6;
+          const completedScenes = chosenStory.is_completed
+            ? totalScenes
+            : Math.min(chosenStory.last_scene || 1, totalScenes);
+
+          setActiveStory({
+            title: chosenStory.title,
+            theme: chosenStory.theme,
+            completedScenes,
+            totalScenes,
+            isCompleted: Boolean(chosenStory.is_completed),
+          });
+        }
+      } catch (error) {
+        console.error("Gagal mengambil progress legal stories:", error);
+      }
+    };
+
+    loadUserProgress();
+  }, []);
+
+  const storyProgress = Math.round(
+    (activeStory.completedScenes / activeStory.totalScenes) * 100
+  );
 
   return (
     <div className="w-full">
@@ -38,7 +95,7 @@ const storyProgress = Math.round(
 
           <h1 className="flex flex-wrap items-center gap-2 text-xl font-bold text-gray-900 sm:text-2xl">
 
-            Selamat Datang, User
+            Selamat Datang, {userName}
 
             <Smile
               size={23}
@@ -109,7 +166,11 @@ const storyProgress = Math.round(
       </p>
 
       <span className="text-xs font-medium text-[#258BD1] sm:text-sm">
-        Sedang berlangsung
+        {activeStory.isCompleted
+          ? "Selesai"
+          : activeStory.completedScenes > 1
+            ? "Sedang berlangsung"
+            : "Belum dimulai"}
       </span>
     </div>
 
@@ -119,7 +180,7 @@ const storyProgress = Math.round(
         to={`/legal-stories/${activeStory.theme}`}
         className="inline-flex items-center justify-center rounded-lg bg-[#258BD1] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1D6FA5]"
       >
-        Lanjutkan Cerita
+        {activeStory.isCompleted ? "Baca Ulang Cerita" : "Lanjutkan Cerita"}
       </Link>
     </div>
 
