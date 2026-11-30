@@ -32,7 +32,7 @@ export default function PengaturanAkun() {
 
         localStorage.removeItem("token");
         localStorage.removeItem("user");
-        navigate("/login");
+        navigate("/landing-page");
       } finally {
         setLoading(false);
       }

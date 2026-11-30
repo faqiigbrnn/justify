@@ -41,7 +41,7 @@ export default function Sidebar() {
     setShowLogoutModal(false);
     setMenuOpen(false);
 
-    navigate("/login");
+    navigate("/landing-page");
   };
 
   // RENDER MENU
