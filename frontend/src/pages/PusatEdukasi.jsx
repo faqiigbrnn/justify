@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   Scale,
   FileText,
@@ -41,6 +41,11 @@ function FallbackIcon({ type }) {
 }
 
 export default function PusatEdukasi() {
+  const location = useLocation();
+  const basePath = location.pathname.startsWith("/beranda")
+    ? "/beranda/pusat-edukasi"
+    : "/pusat-edukasi";
+
   return (
     <div className="w-full bg-white text-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-8 sm:py-10">
@@ -205,7 +210,7 @@ export default function PusatEdukasi() {
                 {/* BAGIAN BAWAH: TOMBOL & METADATA */}
                 <div className="mt-6 pt-2">
                   <Link
-                    to={`/pusat-edukasi/${materi.slug}`}
+                    to={`${basePath}/${materi.slug}`}
                     className="w-full block text-center py-2.5 px-4 rounded-xl bg-[#A2D2EC] hover:bg-[#85C4E5] text-[#114E78] font-bold text-xs sm:text-sm transition-colors shadow-xs active:scale-[0.98]"
                   >
                     Learn more

@@ -16,7 +16,7 @@ export default function Sidebar() {
 
   const mainMenus = [
     { name: "Beranda", icon: House, path: "/beranda" },
-    { name: "Pusat Edukasi", icon: BookOpen, path: "/pusat-edukasi" },
+    { name: "Pusat Edukasi", icon: BookOpen, path: "/beranda/pusat-edukasi" },
     { name: "Legal Stories", icon: ScrollText, path: "/beranda/legal-stories" },
   ];
 
@@ -44,7 +44,9 @@ export default function Sidebar() {
       <nav className="flex flex-col gap-3">
         {mainMenus.map((menu) => {
           const Icon = menu.icon;
-          const active = location.pathname === menu.path;
+          const active =
+            location.pathname === menu.path ||
+            (menu.path !== "/beranda" && location.pathname.startsWith(menu.path));
 
           return (
             <Link

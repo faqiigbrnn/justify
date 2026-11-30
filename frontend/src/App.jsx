@@ -35,6 +35,7 @@ function App() {
 
         <Route path="/beranda" element={<BerandaLayout><Beranda /></BerandaLayout>} />
         <Route path="/beranda/pusat-edukasi" element={<BerandaLayout><PusatEdukasi /></BerandaLayout>} />
+        <Route path="/beranda/pusat-edukasi/:slug" element={<BerandaLayout><SubMateriEdukasi /></BerandaLayout>} />
         <Route path="/beranda/legal-stories" element={<BerandaLayout><LegalStories /></BerandaLayout>} />
         <Route path="/beranda/legal-stories/all" element={<BerandaLayout><AllCases /></BerandaLayout>} />
         <Route path="/kebijakan" element={<BerandaLayout><Kebijakan /></BerandaLayout>} />

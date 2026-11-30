@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useLocation } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -50,6 +50,10 @@ function SubFallbackIcon({ type }) {
 
 export default function SubMateriEdukasi() {
   const { slug } = useParams();
+  const location = useLocation();
+  const backPath = location.pathname.startsWith("/beranda")
+    ? "/beranda/pusat-edukasi"
+    : "/pusat-edukasi";
 
   const currentMateri =
     educationMaterials.find((m) => m.slug === slug) || educationMaterials[0];
@@ -63,7 +67,7 @@ export default function SubMateriEdukasi() {
         {/* Tombol Kembali  */}
         <div className="mb-6">
           <Link
-            to="/pusat-edukasi"
+            to={backPath}
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#186497] hover:text-[#0f4469] transition-colors bg-white/70 hover:bg-white px-3.5 py-1.5 rounded-full border border-[#C6DFEF] shadow-2xs"
           >
             <ArrowLeft size={16} />
