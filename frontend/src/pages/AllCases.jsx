@@ -1,8 +1,10 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import jualbeli from "../assets/images/legal-stories/jual-beli/rumahdanandi.png";
 import kontrakkerja from "../assets/images/legal-stories/jual-beli/kontrak-kerja.png";
 import sewa from "../assets/images/legal-stories/jual-beli/sewa-rumah.png";
+
 const casesData = [
   {
     id: 1,
@@ -17,39 +19,17 @@ const casesData = [
     slug: "kontrak-kerja",
     category: "Perjanjian Kontrak",
     title: "Kontrak Kerja",
-    description: "Memahami Hak, Kewajiban dan Hal yang perlu diperhatikan sebelum tanda tangan",
+    description:
+      "Memahami Hak, Kewajiban dan Hal yang perlu diperhatikan sebelum tanda tangan",
     image: kontrakkerja,
   },
   {
     id: 3,
-    slug: "jual-beli",
-    category: "Kasus Jual Beli",
-    title: "Sengketa Jual Beli Tanah",
-    description: "Ketika kesepakatan jual beli tanah berubah menjadi sengketa.",
-    image: jualbeli,
-  },
-  {
-    id: 4,
-    slug: "jual-beli",
-    category: "Kasus Jual Beli",
-    title: "Sengketa Jual Beli Tanah",
-    description: "Ketika kesepakatan jual beli tanah berubah menjadi sengketa.",
-    image: jualbeli,
-  },
-  {
-    id: 5,
-    slug: "kontrak-kerja",
-    category: "Perjanjian Kontrak",
-    title: "Kontrak Kerja",
-    description: "Memahami Hak, Kewajiban dan Hal yang perlu diperhatikan sebelum tanda tangan",
-    image: kontrakkerja,
-  },
-  {
-    id: 6,
     slug: "sewa-menyewa",
     category: "Kasus Sewa Menyewa",
     title: "Sengketa Sewa Rumah",
-    description: "Atap bocor dan barang penyewa rusak, siapa yang bertanggung jawab?",
+    description:
+      "Atap bocor dan barang penyewa rusak, siapa yang bertanggung jawab?",
     image: sewa,
   },
 ];
@@ -65,22 +45,21 @@ export default function AllCases() {
   );
 
   return (
-    <div className="min-h-screen bg-white">
-      <main className="max-w-7xl mx-auto px-6 lg:px-12 py-10">
-
+    <div className="min-h-screen">
+      <main className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8 lg:px-12 lg:py-10">
         {/* HEADER */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-[#258BD1] pb-3 mb-8">
+        <div className="mb-5 flex flex-col gap-3 border-b border-[#258BD1] pb-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
           <div>
-            <h1 className="text-2xl md:text-3xl font-normal text-black tracking-tight">
+            <h1 className="text-xl font-normal tracking-tight text-black sm:text-2xl md:text-3xl">
               All Cases
             </h1>
-            <p className="text-xs text-gray-400 font-normal mt-0.5">
+            <p className="mt-0.5 text-[10px] font-normal text-gray-400 sm:text-xs">
               Complete the story, learn the law
             </p>
           </div>
 
-          {/* Search Bar */}
-          <div className="relative w-full sm:w-80">
+          {/* SEARCH BAR */}
+          <div className="relative w-full sm:w-64 md:w-80">
             <span className="absolute inset-y-0 left-3 flex items-center text-gray-800">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -97,55 +76,60 @@ export default function AllCases() {
                 />
               </svg>
             </span>
+
             <input
               type="text"
               placeholder="Cari Kasus"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-xl border border-[#258BD1] py-1.5 pl-9 pr-4 text-xs text-gray-800 placeholder-gray-400 outline-none focus:ring-1 focus:ring-[#258BD1] transition bg-white"
+              className="w-full rounded-xl border border-[#258BD1] bg-white py-2 pl-9 pr-3 text-[11px] text-gray-800 outline-none transition placeholder:text-gray-400 focus:ring-1 focus:ring-[#258BD1] sm:py-1.5 sm:pr-4 sm:text-xs"
             />
           </div>
         </div>
 
-        {/* CARDS*/}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredCases.map((item, idx) => (
+        {/* CARDS */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+          {filteredCases.map((item) => (
             <div
-              key={idx}
-              className="rounded-2xl border border-gray-200 overflow-hidden bg-white shadow-xs hover:shadow-md transition flex flex-col justify-between"
+              key={item.id}
+              className="flex flex-col justify-between overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xs transition hover:shadow-md sm:rounded-2xl"
             >
-              <div className="relative h-48 bg-slate-200 overflow-hidden">
+              {/* IMAGE */}
+              <div className="relative h-24 overflow-hidden bg-slate-200 sm:h-40 lg:h-48">
                 {item.image ? (
                   <img
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-full object-cover transition duration-300 hover:scale-105"
+                    className="h-full w-full object-cover transition duration-300 hover:scale-105"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-gray-400 text-xs font-medium">
+                  <div className="flex h-full w-full items-center justify-center text-[9px] font-medium text-gray-400 sm:text-xs">
                     Image Placeholder
                   </div>
                 )}
 
-                <span className="absolute top-3 left-3 rounded-md bg-white/95 px-3 py-1 text-xs font-semibold text-gray-800 shadow-xs z-10">
+                <span className="absolute left-1.5 top-1.5 z-10 rounded-md bg-white/95 px-1.5 py-1 text-[7px] font-semibold text-gray-800 shadow-xs sm:left-3 sm:top-3 sm:px-3 sm:text-xs">
                   {item.category}
                 </span>
               </div>
 
-              <div className="p-5 flex-1 flex flex-col justify-between">
+              {/* CONTENT */}
+              <div className="flex flex-1 flex-col justify-between p-2.5 sm:p-4 lg:p-5">
                 <div>
-                  <h3 className="text-lg font-bold text-[#2071a3] mb-1">
+                  <h3 className="mb-1 text-xs font-bold leading-snug text-[#2071a3] sm:text-base lg:text-lg">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-gray-600 leading-relaxed mb-4">
+
+                  <p className="mb-3 text-[9px] leading-relaxed text-gray-600 sm:mb-4 sm:text-xs">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="flex justify-end pt-2">
+                {/* BUTTON */}
+                <div className="flex justify-end pt-1">
                   <Link
                     to={`/legal-stories/${item.slug}`}
-                    className="inline-block rounded-full bg-[#2071a3] px-5 py-1.5 text-xs font-semibold text-white hover:bg-[#185a82] transition shadow-xs cursor-pointer"
+                    className="inline-block cursor-pointer rounded-full bg-[#2071a3] px-2.5 py-1.5 text-[9px] font-semibold text-white shadow-xs transition hover:bg-[#185a82] sm:px-4 sm:py-1.5 sm:text-xs lg:px-5"
                   >
                     Mulai Kasus
                   </Link>
@@ -155,8 +139,13 @@ export default function AllCases() {
           ))}
         </div>
 
+        {/* EMPTY SEARCH RESULT */}
+        {filteredCases.length === 0 && (
+          <div className="py-12 text-center text-xs text-gray-500 sm:text-sm">
+            Tidak ada kasus yang ditemukan.
+          </div>
+        )}
       </main>
     </div>
   );
 }
-

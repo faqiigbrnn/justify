@@ -1,145 +1,217 @@
+
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 function SignInModal({ onClose }) {
+  const navigate = useNavigate();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  setLoading(true);
+  setErrorMessage("");
+
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/auth/login",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          password,
+        }),
+      }
+    );
+
+    const data = await response.json();
+
+    console.log("Status login:", response.status);
+    console.log("Respons API:", data);
+
+    if (!response.ok) {
+      setErrorMessage(data.message || "Email atau password salah.");
+      return;
+    }
+
+    if (!data.token) {
+      setErrorMessage("Login berhasil diproses, tetapi token tidak ditemukan.");
+      console.error("Token tidak ditemukan dalam respons API.");
+      return;
+    }
+
+    localStorage.setItem("token", data.token);
+    localStorage.setItem("user", JSON.stringify(data.user));
+
+    console.log("Token tersimpan:", !!localStorage.getItem("token"));
+
+    onClose();
+
+  } catch (error) {
+    console.error("Login error:", error);
+    setErrorMessage("Tidak dapat terhubung ke server.");
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div
-      className="fixed inset-0 z-100 flex items-center justify-center bg-black/60 p-4"
+      className="fixed inset-0 z-100 bg-black/60 flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl relative"
+        className="relative bg-white w-full max-w-md rounded-2xl shadow-xl p-7 sm:p-9"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
-          onClick={onClose}
           type="button"
-          className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition cursor-pointer p-1"
-          aria-label="Close modal"
+          onClick={onClose}
+          className="absolute top-4 right-5 text-gray-500 hover:text-gray-800 text-2xl"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          &times;
         </button>
 
-        {/* Title */}
-        <div className="mb-6 text-center">
-          <h2 className="text-xl font-bold text-gray-900">Silahkan Sign In</h2>
-          <p className="mt-1 text-sm text-gray-600">
-            untuk mengeksplor story ini atau story lainnya
-          </p>
-        </div>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2">
+          Welcome Back!
+        </h2>
 
-        {/* Form */}
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            onClose();
-          }}
-          className="space-y-4"
-        >
+        <p className="text-sm text-gray-500 mb-6">
+          Log in to continue your legal learning journey.
+        </p>
+
+        <form onSubmit={handleSubmit}>
           {/* Email */}
-          <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">
+          <div className="mb-4">
+            <label
+              htmlFor="modal-email"
+              className="block text-sm font-semibold text-gray-700 mb-2"
+            >
               Email
             </label>
+
             <input
+              id="modal-email"
               type="email"
               placeholder="Enter your email"
-              className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm outline-none focus:border-[#2071a3] focus:ring-1 focus:ring-[#2071a3] transition"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm outline-none focus:border-[#2071a3] focus:ring-2 focus:ring-[#2071a3]/15"
             />
           </div>
 
           {/* Password */}
-          <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">
+          <div className="mb-4">
+            <label
+              htmlFor="modal-password"
+              className="block text-sm font-semibold text-gray-700 mb-2"
+            >
               Password
             </label>
+
             <div className="relative">
               <input
+                id="modal-password"
                 type={showPassword ? "text" : "password"}
-                placeholder="Enter your Password"
-                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 pr-10 text-sm outline-none focus:border-[#2071a3] focus:ring-1 focus:ring-[#2071a3] transition [&::-ms-reveal]:hidden"
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                className="w-full border border-gray-300 rounded-lg px-4 py-3 pr-12 text-sm outline-none focus:border-[#2071a3] focus:ring-2 focus:ring-[#2071a3]/15"
               />
+
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm"
               >
-                {showPassword ? (
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-5 0-9.27-3.11-11-7.5a11.72 11.72 0 013.168-4.477M6.343 6.343A9.97 9.97 0 0112 5c5 0 9.27 3.11 11 7.5a11.72 11.72 0 01-4.168 4.477M6.343 6.343L3 3m3.343 3.343l2.829 2.829m4.243 4.243l2.829 2.829M6.343 6.343l11.314 11.314" />
-                  </svg>
-                ) : (
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                  </svg>
-                )}
+                {showPassword ? "Hide" : "Show"}
               </button>
             </div>
           </div>
 
-          {/* Remember & Forgot */}
-          <div className="flex items-center justify-between">
-            <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
-              <input type="checkbox" className="h-4 w-4 rounded border-gray-300 accent-[#2071a3]" />
-              Remember me for 30 days
+          {/* Remember Me */}
+          <div className="flex justify-between items-center text-xs mb-5">
+            <label className="flex items-center gap-2 text-gray-600 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
+                className="accent-[#2071a3]"
+              />
+              Remember me
             </label>
-            <a href="#" className="text-sm font-medium text-[#2071a3] hover:underline">
+
+            <a
+              href="#forgot"
+              className="text-[#2071a3] hover:underline"
+            >
               Forgot password?
             </a>
           </div>
 
-          {/* Sign In Button */}
+          {/* Error Message */}
+          {errorMessage && (
+            <div className="bg-red-50 border border-red-200 text-red-600 text-xs rounded-lg p-3 mb-4">
+              {errorMessage}
+            </div>
+          )}
+
+          {/* Submit */}
           <button
             type="submit"
-            className="w-full rounded-lg bg-[#2071a3] py-2.5 text-sm font-semibold text-white hover:bg-[#185a82] transition cursor-pointer shadow-sm"
+            disabled={loading}
+            className="w-full bg-[#2071a3] hover:bg-[#185a82] disabled:bg-gray-400 text-white py-3 rounded-lg text-sm font-semibold transition"
           >
-            Sign In
+            {loading ? "Signing In..." : "Sign In"}
           </button>
         </form>
 
-        {/* Divider */}
-        <div className="my-5 flex items-center gap-3">
-          <div className="h-px flex-1 bg-gray-200"></div>
-          <span className="text-sm text-gray-400">or</span>
-          <div className="h-px flex-1 bg-gray-200"></div>
+        <div className="flex items-center gap-3 my-5 text-gray-400 text-xs">
+          <div className="flex-1 border-t border-gray-200" />
+          or
+          <div className="flex-1 border-t border-gray-200" />
         </div>
 
-        {/* Social */}
+        {/* Social Login */}
         <div className="flex justify-center gap-4">
-          {/* Google */}
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 hover:bg-gray-50 transition cursor-pointer"
+            className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center"
+            aria-label="Google"
           >
-            <svg className="h-5 w-5" viewBox="0 0 24 24">
-              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/>
-              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-            </svg>
+            G
           </button>
-          {/* Apple */}
+
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 hover:bg-gray-50 transition cursor-pointer"
+            className="w-10 h-10 rounded-full border border-black bg-black text-white flex items-center justify-center"
+            aria-label="Apple"
           >
-            <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-            </svg>
+            
           </button>
         </div>
 
-        {/* Sign Up */}
-        <p className="mt-5 text-center text-sm text-gray-600">
-          New here? Create an account 👉{" "}
-          <a href="/register" className="font-semibold text-[#2071a3] hover:underline">
+        <p className="text-center text-xs text-gray-500 mt-6">
+          New here? Create an account{" "}
+          <Link
+            to="/register"
+            onClick={onClose}
+            className="text-[#2071a3] font-semibold hover:underline"
+          >
             Sign up
-          </a>
+          </Link>
         </p>
       </div>
     </div>

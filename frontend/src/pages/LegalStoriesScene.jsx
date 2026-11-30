@@ -281,23 +281,25 @@ function LegalStoriesScene() {
       ? SewaMenyewaScene
       : StoryScene;
 
-  return (
-    <main className="min-h-screen bg-gray-100 relative">
-      <SceneComponent
-        story={story}
-        scene={scene}
-        currentScene={currentScene}
-        showFYI={showFYI}
-        onBack={handleBack}
-        onNext={handleNext}
-        onSelectChoice={handleSelectChoice}
-        onRestart={handleRestart}
-        onExit={() => navigate(getStoriesPath())}
-        onComplete={handleComplete}
-        onChooseStory={handleComplete}
-      />
+    return (
+    <main className="relative min-h-screen w-full overflow-x-hidden bg-gray-100">
+      <div className="w-full">
+        <SceneComponent
+          story={story}
+          scene={scene}
+          currentScene={currentScene}
+          showFYI={showFYI}
+          onBack={handleBack}
+          onNext={handleNext}
+          onSelectChoice={handleSelectChoice}
+          onRestart={handleRestart}
+          onExit={() => navigate(getStoriesPath())}
+          onComplete={handleComplete}
+          onChooseStory={handleComplete}
+        />
+      </div>
 
-      {/* Modal Sign In muncul di atas Scene 3 */}
+      {/* Modal Sign In muncul di atas Scene */}
       {showSignInModal && (
         <SignInModal onClose={() => setShowSignInModal(false)} />
       )}
