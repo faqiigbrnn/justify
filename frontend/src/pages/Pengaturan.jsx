@@ -20,6 +20,7 @@ export default function PengaturanAkun() {
   const navigate = useNavigate();
 
   const [user, setUser] = useState(null);
+  const [avatar, setAvatar] = useState("");
   const [loading, setLoading] = useState(true);
 
   // Mengambil data profil dari backend
@@ -28,6 +29,11 @@ export default function PengaturanAkun() {
       try {
         const profile = await getProfile();
         setUser(profile);
+        const savedPhoto =
+          localStorage.getItem(`profile_photo_${profile?.email}`) ||
+          localStorage.getItem("profile_photo") ||
+          "";
+        setAvatar(savedPhoto);
       } catch (error) {
         console.error("Gagal mengambil profil:", error);
 
@@ -115,12 +121,20 @@ export default function PengaturanAkun() {
               <div className="flex items-center justify-between gap-3 bg-[#EAF6FB] rounded-xl p-3 md:px-4">
 
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-12 h-12 shrink-0 rounded-full bg-[#D1EAF5] flex items-center justify-center">
-                    <span className="text-xl font-bold text-[#1684B5]">
-                      {loading
-                        ? "..."
-                        : user?.full_name?.trim()?.charAt(0).toUpperCase() || "U"}
-                    </span>
+                  <div className="w-12 h-12 shrink-0 rounded-full bg-[#D1EAF5] flex items-center justify-center overflow-hidden">
+                    {avatar ? (
+                      <img
+                        src={avatar}
+                        alt={user?.full_name || "Profil"}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <span className="text-xl font-bold text-[#1684B5]">
+                        {loading
+                          ? "..."
+                          : user?.full_name?.trim()?.charAt(0).toUpperCase() || "U"}
+                      </span>
+                    )}
                   </div>
 
                   <div className="min-w-0">

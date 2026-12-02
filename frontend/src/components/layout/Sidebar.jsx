@@ -72,7 +72,11 @@ export default function Sidebar() {
       <nav className="flex flex-col gap-3">
         {bottomMenus.map((menu) => {
           const Icon = menu.icon;
-          const active = location.pathname === menu.path;
+          const active =
+            location.pathname === menu.path ||
+            (menu.path === "/legalitas" &&
+              (location.pathname.startsWith("/legalitas") ||
+                location.pathname.startsWith("/kebijakan")));
 
           return (
             <Link
