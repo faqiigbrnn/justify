@@ -37,11 +37,11 @@ function LandingPage() {
           <div className="flex-1 w-full max-w-3xl text-center lg:text-left">
             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] xl:text-[46px] font-extrabold text-slate-900 leading-tight lg:leading-[1.2]">
               <span className="block lg:whitespace-nowrap">Learn Law & Legal Basics with</span>
-              <span className="block lg:whitespace-nowrap">Interactive Stories and Quizzes</span>
+              <span className="block lg:whitespace-nowrap">Interactive Stories and Legal Explanation</span>
             </h1>
 
             <p className="mt-4 text-xs sm:text-sm lg:text-base font-medium text-slate-700 leading-relaxed">
-              Explore everyday law through interactive stories, real-world cases, quizzes, and simple legal explanations.
+              Explore everyday law through interactive stories, real-world cases, and simple legal explanations.
             </p>
 
             <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">

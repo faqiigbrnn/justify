@@ -27,7 +27,7 @@ const jualBeli = {
                 width: "w-full",
                 height: "h-full",
             },
-            character: {},
+            character: null,
             dialog: null,
             fyi: null,
         },
